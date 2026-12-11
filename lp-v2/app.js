@@ -309,6 +309,29 @@
     }, { threshold: 0 }).observe(pdp);
   }
 
+  /* ── Anchor-nav scroll-spy (marks the section currently in view) ── */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.anchor-nav a'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    var sections = links.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) map[id] = a;
+      return el;
+    }).filter(Boolean);
+    if (!sections.length) return;
+    var vis = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var bestId = null, best = 0;
+      Object.keys(vis).forEach(function (id) { if (vis[id] > best) { best = vis[id]; bestId = id; } });
+      links.forEach(function (a) { a.classList.remove('active'); });
+      if (bestId && map[bestId]) map[bestId].classList.add('active');
+    }, { rootMargin: '-50% 0px -45% 0px', threshold: [0, 0.01, 1] });
+    sections.forEach(function (s) { io.observe(s); });
+  })();
+
   /* ── Reviews feed (real Judge.me only; static fallback otherwise) ── */
   (function () {
     var grid = document.getElementById('reviewsGrid');
