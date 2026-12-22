@@ -5,9 +5,9 @@
   // Samme varer og abonnementer som shavesafe.dk/pages/startpakker med "Mand" valgt (tjekket 22/12-2026).
   // Gaverne bliver 0 kr. via en automatisk rabat i Shopify.
   var PAKKER = [
-    { knap: 'Læg i kurv - 79 kr.',  billede: 'img/pakke-1md.jpg',  vare: 44871391084790, plan: 691278479697, gaver: [] },
-    { knap: 'Læg i kurv - 429 kr.', billede: 'img/pakke-3mdr.jpg', vare: 56192201752913, plan: 692812677457, gaver: [39758452097203, 44539558527222, 49055051546961, 44744575353078] },
-    { knap: 'Læg i kurv - 529 kr.', billede: 'img/pakke-5mdr.jpg', vare: 56332702024017, plan: 692877394257, gaver: [39758452097203, 44539558527222, 49055051546961, 44744575353078, 39826627920051] }
+    { knap: 'Start i dag - 79 kr.',  navn: 'Prøvepakke',         pris: '79 kr.',  billede: 'img/pakke-1md.jpg',  vare: 44871391084790, plan: 691278479697, gaver: [] },
+    { knap: 'Start i dag - 429 kr.', navn: '3 måneders forbrug', pris: '429 kr.', billede: 'img/pakke-3mdr.jpg', vare: 56192201752913, plan: 692812677457, gaver: [39758452097203, 44539558527222, 49055051546961, 44744575353078] },
+    { knap: 'Start i dag - 529 kr.', navn: '5 måneders forbrug', pris: '529 kr.', billede: 'img/pakke-5mdr.jpg', vare: 56332702024017, plan: 692877394257, gaver: [39758452097203, 44539558527222, 49055051546961, 44744575353078, 39826627920051] }
   ];
 
   // Siden ligger på et andet domæne end butikken, så kurven fyldes med et link i stedet for fetch.
@@ -48,6 +48,8 @@
     alle('[data-knap]').forEach(function (el) { el.textContent = PAKKER[k].knap; });
     alle('[data-kurv]').forEach(function (a) { a.href = kurvLink(PAKKER[k]); });
     alle('[data-pakkebillede]').forEach(function (i) { i.src = PAKKER[k].billede; });
+    alle('[data-sticky-navn]').forEach(function (el) { el.textContent = PAKKER[k].navn; });
+    alle('[data-sticky-pris]').forEach(function (el) { el.textContent = PAKKER[k].pris; });
     visBillede('p' + k);
   }
 
@@ -60,6 +62,14 @@
 
   // Knappen i tilbuddet lægger altid 5-månederspakken i kurven
   alle('[data-kurv-fast]').forEach(function (a) { a.href = kurvLink(PAKKER[Number(a.dataset.kurvFast)]); });
+
+  // Kampagner kan forvælge en pakke via ?pakke=0|1|2 eller proevepakke|3mdr|5mdr
+  var pakkeParam = new URLSearchParams(location.search).get('pakke');
+  if (pakkeParam) {
+    var kort = { '0': 0, 'proevepakke': 0, 'proeve': 0, '1': 1, '3mdr': 1, '2': 2, '5mdr': 2 };
+    var idx = kort[pakkeParam.toLowerCase()];
+    if (idx !== undefined) valgt = idx;
+  }
 
   vaelg(valgt);
 })();
