@@ -58,5 +58,8 @@
     t.addEventListener('click', function () { visBillede(t.dataset.thumb === 'p' ? 'p' + valgt : t.dataset.thumb); });
   });
 
+  // Knappen i tilbuddet lægger altid 5-månederspakken i kurven
+  alle('[data-kurv-fast]').forEach(function (a) { a.href = kurvLink(PAKKER[Number(a.dataset.kurvFast)]); });
+
   vaelg(valgt);
 })();
