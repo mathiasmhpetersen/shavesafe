@@ -1,0 +1,25 @@
+/* ShaveSafe, landingpage til mænd. Skrifter kommer fra ../lp-v2/fonts.css */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}details[open] .pl{transform:rotate(45deg)}
+h1,h2,blockquote,figure{margin:0}
+a{color:#14284A}a:hover{color:#35587F}
+.knap{background:#121212;color:#FFFFFF}.knap:hover{background:#35587F;color:#FFFFFF}.knap:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #4F78A5;outline-offset:2px}
+.bred{max-width:1200px;margin:0 auto;padding:88px 28px}
+.laege{left:14px;top:14px;gap:6px;padding:7px 13px;font-size:12px;line-height:16px}
+.rat{font-size:13px}@media (min-width:901px){.fast{position:sticky;top:24px}}details[open] .pil{transform:rotate(180deg)}
+.top{display:grid;grid-template-columns:minmax(0,608fr) minmax(0,480fr);gap:64px;padding-top:40px;padding-bottom:64px;align-items:start}
+.fast{min-width:0;display:flex;flex-direction:column;gap:12px}
+.to{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:72px;align-items:center}
+@media (max-width:900px){.bred{padding:56px 18px}.top{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px}.to{grid-template-columns:minmax(0,1fr);gap:32px}
+.rat{font-size:12px}.rat svg{width:15px;height:15px}.laege{left:7px;top:6px;gap:4px;padding:3px 8px;font-size:10px;line-height:14px}}
+
+/* Pakkevalg: app.js sætter .valgt på den valgte pakke */
+.pakke{--kant:rgba(18,18,18,.16);--flade:#FFFFFF;--ring:rgba(18,18,18,.3);--prik:transparent}
+.pakke.valgt{--kant:#5079A6;--flade:#F2F5F9;--ring:#5079A6;--prik:#5079A6}
+.pakke-indhold{display:none}.pakke.valgt .pakke-indhold{display:block}
+
+/* Galleri: .on er det viste billede */
+.vis{display:none}.vis.on{display:block}
+.thumb{--kant:#DADDE1}.thumb.on{--kant:#121212}
