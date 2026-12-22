@@ -8,11 +8,17 @@ a{color:#14284A}a:hover{color:#35587F}
 .knap{background:#121212;color:#FFFFFF}.knap:hover{background:#35587F;color:#FFFFFF}.knap:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #4F78A5;outline-offset:2px}
 .bred{max-width:1200px;margin:0 auto;padding:88px 28px}
 .laege{left:14px;top:14px;gap:6px;padding:7px 13px;font-size:12px;line-height:16px}
-.rat{font-size:13px}@media (min-width:901px){.fast{position:sticky;top:24px}}details[open] .pil{transform:rotate(180deg)}
+.rat{font-size:13px}.presse{display:flex;align-items:center;gap:20px 40px}.presse>span{flex:none}.logoer{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px}.logoer img{height:34px;width:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:20px 72px;align-items:end;margin-bottom:44px}.intro p{margin:0;font-size:18px;line-height:29px;color:#5E6873}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.bevis{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:stretch}.citater{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.tilbud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.fast5{align-self:stretch}
+@media (min-width:901px){.fast{position:sticky;top:24px}}details[open] .pil{transform:rotate(180deg)}
 .top{display:grid;grid-template-columns:minmax(0,608fr) minmax(0,480fr);gap:64px;padding-top:40px;padding-bottom:64px;align-items:start}
 .fast{min-width:0;display:flex;flex-direction:column;gap:12px}
 .to{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:72px;align-items:center}
-@media (max-width:900px){.bred{padding:56px 18px}.top{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px}.to{grid-template-columns:minmax(0,1fr);gap:32px}
+@media (max-width:900px){.bred{padding:56px 18px}.top{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px}.to{grid-template-columns:minmax(0,1fr);gap:32px}.intro,.par,.bevis,.tilbud{grid-template-columns:minmax(0,1fr)}.intro{margin-bottom:32px}.tilbud{gap:32px}.presse{flex-direction:column;align-items:flex-start}.logoer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:18px 14px}.logoer img{height:auto;width:100%;max-height:34px;object-fit:contain}
 .rat{font-size:12px}.rat svg{width:15px;height:15px}.laege{left:7px;top:6px;gap:4px;padding:3px 8px;font-size:10px;line-height:14px}}
 
 /* Pakkevalg: app.js sætter .valgt på den valgte pakke */
