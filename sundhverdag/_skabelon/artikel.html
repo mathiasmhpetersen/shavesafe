@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Cookie-samtykke: Meta Pixel indlæses først efter samtykke (se assets/consent.js) -->
+  <script src="../../assets/consent.js"></script>
+  <!-- ▼ UDFYLD: titel (samme som h1) + beskrivelse (= teaser) -->
+  <title>TITEL — Sund Hverdag</title>
+  <meta name="description" content="TEASER" />
+  <meta property="og:title" content="TITEL" />
+  <meta property="og:description" content="TEASER" />
+  <meta property="og:image" content="../../img/BILLEDE.jpg" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<!-- ▼ UDFYLD: data-slug = mappenavnet, data-kategori = hud-pleje | sundhed | kost-motion | soevn | familie -->
+<body data-root="../../" data-slug="SLUG" data-kategori="KATEGORI">
+
+  <div id="site-header"></div>
+
+  <div class="wrap">
+    <article class="article-main">
+
+      <div class="crumbs"><a href="../../">Forside</a> › <a data-kat-link href="#">Kategori</a></div>
+      <a class="kicker" data-kat-link href="#">Kategori</a>
+
+      <h1>TITEL</h1>
+      <p class="manchet">MANCHET: 1–3 sætninger, der fortæller hvad artiklen handler om, og hvorfor læseren skal læse videre.</p>
+
+      <div class="byline">
+        <span><strong>Af Julie Petersen</strong></span>
+        <span data-dato></span>
+        <span>X min. læsning</span>
+      </div>
+
+      <figure class="fig-hero fig-32 fig-bleed">
+        <img src="../../img/BILLEDE.jpg" alt="BESKRIV BILLEDET" width="1400" height="933" fetchpriority="high" />
+        <figcaption>BILLEDTEKST: én kort sætning.</figcaption>
+      </figure>
+
+      <!-- ▼ BRØDTEKST. Brug <p>, <h2>, <ul>/<ol>, .pullquote og .faktaboks -->
+      <p class="dropcap">Første afsnit …</p>
+      <p>…</p>
+
+      <h2>Mellemrubrik</h2>
+      <p>…</p>
+
+      <div class="pullquote">Et citat eller en pointe, der står stærkt alene.<cite>— Navn, titel (kun hvis citatet er ægte)</cite></div>
+
+      <div class="faktaboks">
+        <div class="fb-lbl">Fakta</div>
+        <h4>Overskrift på faktaboksen</h4>
+        <ul>
+          <li>Punkt</li>
+          <li>Punkt</li>
+        </ul>
+      </div>
+
+      <div class="kilder">
+        <h2>Kilder</h2>
+        <ol>
+          <li>Afsender: Titel på rapport/side (år).</li>
+        </ol>
+      </div>
+      <p class="disclaimer">Artiklen er generel information og erstatter ikke rådgivning fra din læge. Har du symptomer, der bekymrer dig, så kontakt egen læge.</p>
+
+      <div class="share" id="share"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Forrige og næste artikel"></nav>
+
+    </article>
+
+    <aside class="sidebar">
+      <div class="side-block">
+        <div class="sidebar-heading">Seneste artikler</div>
+        <ol class="toplist" data-list="redaktionel" data-limit="5" data-style="top"></ol>
+      </div>
+    </aside>
+  </div>
+
+  <section class="container">
+    <div class="sec-head"><h2>Læs også</h2><a class="more" href="../../nyeste/">Alle artikler ›</a></div>
+    <div class="grid g3" data-list="relateret" data-limit="3"></div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="../../artikler.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

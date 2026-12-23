@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Cookie-samtykke: Meta Pixel indlæses først efter samtykke (se assets/consent.js) -->
+  <script src="assets/consent.js"></script>
+  <title>Sund Hverdag — Danmarks magasin om sundhed i hverdagen</title>
+  <meta name="description" content="Sund Hverdag formidler viden om sundhed, hud, kost, søvn og familieliv – kort, konkret og til at bruge i hverdagen." />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-root="" data-page="forside">
+
+  <div id="site-header"></div>
+
+  <main class="container">
+
+    <!-- Tophistorie + 4 seneste ved siden af -->
+    <section class="hero">
+      <div class="hero-main" data-list="redaktionel" data-limit="1" data-style="hero"></div>
+      <div class="hero-side" data-list="redaktionel" data-skip="1" data-limit="4" data-style="side"></div>
+    </section>
+
+    <section data-hide-empty>
+      <div class="sec-head"><h2><a href="nyeste/">Seneste nyt</a></h2><a class="more" href="nyeste/">Alle artikler ›</a></div>
+      <div class="grid g4" data-list="redaktionel" data-limit="4"></div>
+    </section>
+
+    <section data-hide-empty>
+      <div class="sec-head"><h2><a href="kategori/?k=hud-pleje">Hud &amp; pleje</a></h2><a class="more" href="kategori/?k=hud-pleje">Mere hud &amp; pleje ›</a></div>
+      <div class="grid g4" data-list="kategori:hud-pleje" data-limit="4" data-teaser></div>
+    </section>
+
+    <a class="feature" data-feature="redaktionel" href="#"></a>
+
+    <section data-hide-empty>
+      <div class="sec-head"><h2><a href="kategori/?k=kost-motion">Kost &amp; motion</a></h2><a class="more" href="kategori/?k=kost-motion">Mere kost &amp; motion ›</a></div>
+      <div class="grid g4" data-list="kategori:kost-motion" data-limit="4"></div>
+    </section>
+
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="artikler.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>
