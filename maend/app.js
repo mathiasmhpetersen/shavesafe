@@ -36,6 +36,8 @@
     alle('[data-thumb]').forEach(function (t) {
       t.classList.toggle('on', t.dataset.thumb === (navn.charAt(0) === 'p' ? 'p' : navn));
     });
+    var stribe = document.querySelector('.smaa'), nu = document.querySelector('.thumb.on');
+    if (stribe && nu) stribe.scrollTo({ left: nu.offsetLeft - stribe.offsetLeft - (stribe.clientWidth - nu.offsetWidth) / 2, behavior: 'smooth' });
   }
 
   function vaelg(k) {
@@ -80,6 +82,72 @@
     var idx = kort[pakkeParam.toLowerCase()];
     if (idx !== undefined) valgt = idx;
   }
+
+  // Vinkler: linket i annoncen bestemmer toppen, fx /maend/?vinkel=hals. Uden vinkel vises den almindelige side.
+  // over = lille linje, h1 = overskrift, sub = tekst under, h2/p = afsnittet med Nana, citat = nr. på det store citat.
+  var VINKLER = {
+    hals: {
+      over: 'Til mænd med knopper på halsen',
+      h1: 'Rød hals, hver gang du barberer dig?',
+      sub: 'Pæn klokken syv, men rød og irriteret op ad dagen? ShaveSafe-gelen bruger du i stedet for barberskum. Den eliminerer bakterierne på både hud og skraber, mens du barberer dig.',
+      h2: 'Det er ikke bladet. Det er bakterierne.',
+      p: 'Når du barberer halsen, laver bladet små rifter i huden. Bakterierne trænger ned i dem, og op ad dagen bliver huden rød og begynder at klø under kraven.',
+      citat: 0
+    },
+    skum: {
+      over: 'Gel i stedet for barberskum',
+      h1: 'Skift barberskummet ud, og slip for røde knopper',
+      sub: 'Du barberer dig, som du plejer. Forskellen er gelen: Den eliminerer bakterierne på både hud og skraber, mens du barberer dig.',
+      h2: 'Samme barbering. Bare uden skum.',
+      p: 'Almindeligt barberskum får skraberen til at glide, men det gør ikke noget ved bakterierne. De trænger ned i de små rifter, bladet laver, og det er det, der giver knopper og kløe.',
+      i1h: '1. Smør gelen på', i1p: 'Den er klar, så du kan se, hvor du barberer.',
+      i2h: '2. Barbér dig', i2p: 'Gelen eliminerer bakterierne på hud og skraber undervejs.',
+      i3h: '3. Skyl af, og dup tør', i3p: 'Så er du færdig.',
+      citat: 0
+    },
+    proevet: {
+      over: 'Til dig, der har prøvet alt',
+      h1: 'Har du prøvet alt mod røde knopper?',
+      sub: 'Så er der en grund til, at det ikke virkede. Aftershave og creme bruger du bagefter. ShaveSafe eliminerer bakterierne, mens du barberer dig.',
+      h2: 'Derfor virkede det andet ikke',
+      p: 'Når du barberer dig, laver bladet små rifter i huden, og bakterierne trænger ned i dem med det samme. Det, du smører på bagefter, kommer for sent.',
+      citat: 0
+    },
+    hans: {
+      over: 'Til dig, der køber det til ham',
+      h1: 'Har din mand knopper på halsen?',
+      sub: 'Han siger måske ikke noget om det, men han mærker det, hver gang han har barberet sig. ShaveSafe eliminerer de bakterier, der giver ham knopperne.',
+      h2: 'Derfor får han knopper, uanset hvilken skraber han bruger',
+      p: 'Når han barberer sig, laver bladet små rifter i huden. Bakterierne trænger ned i dem, og det er det, der giver røde knopper, kløe og indgroede hår.',
+      i3p: 'Gelen ligger på huden, mens han barberer sig, og eliminerer bakterierne, før de laver knopper.',
+      citat: 1
+    }
+  };
+  var v = VINKLER[(new URLSearchParams(location.search).get('vinkel') || '').toLowerCase()];
+  if (v) {
+    // Annoncerne til disse sider sælger prøvepakken til 79 kr., så den er valgt på forhånd, medmindre linket siger andet
+    if (!pakkeParam) valgt = 0;
+    alle('[data-t]').forEach(function (el) { if (v[el.dataset.t]) el.textContent = v[el.dataset.t]; });
+    var fig = document.querySelectorAll('.citater figure');
+    if (v.citat && fig[v.citat]) {
+      ['blockquote', 'figcaption'].forEach(function (s) {
+        var a = fig[0].querySelector(s), b = fig[v.citat].querySelector(s), x = a.innerHTML;
+        a.innerHTML = b.innerHTML; b.innerHTML = x;
+      });
+    }
+  }
+  document.documentElement.classList.remove('skift');
+
+  // Swipe i galleriet på mobil
+  var ramme = document.querySelector('.vis').parentNode, x0 = null, y0 = 0;
+  ramme.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  ramme.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    var t = alle('[data-thumb]'), i = t.findIndex(function (b) { return b.classList.contains('on'); });
+    t[(i + (dx < 0 ? 1 : -1) + t.length) % t.length].click();
+  }, { passive: true });
 
   vaelg(valgt);
 })();
