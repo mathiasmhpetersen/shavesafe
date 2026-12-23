@@ -23,7 +23,7 @@ window.ARTIKLER = [
     teaser: 'Barberknopper er et af de mest udbredte hudproblemer. Her er forklaringen på, hvorfor de kommer, og hvad der faktisk hjælper.',
     kategori: 'hud-pleje',
     dato: '2026-12-18',
-    billede: 'barbering-ben.jpg'
+    billede: 'barbering-irriteret-hud.jpg'
   },
   {
     slug: 'vinterhud-toer-hud-kulde',
@@ -55,7 +55,7 @@ window.ARTIKLER = [
     teaser: 'Skal man pille dem ud? Hjælper en skarpere skraber? Vi gennemgår de mest sejlivede misforståelser.',
     kategori: 'hud-pleje',
     dato: '2026-12-04',
-    billede: 'kvinde-haandklaede.jpg'
+    billede: 'creme-ben.jpg'
   },
   {
     slug: 'gaatur-hver-dag',
@@ -87,7 +87,7 @@ window.ARTIKLER = [
     teaser: 'Hver metode har fordele og ulemper. Her er overblikket, hvis din hud let bliver irriteret.',
     kategori: 'hud-pleje',
     dato: '2026-11-13',
-    billede: 'skraber-gel-fliser.jpg'
+    billede: 'haarfjerning-metoder.jpg'
   },
   {
     slug: 'roede-knopper-bikinilinjen',

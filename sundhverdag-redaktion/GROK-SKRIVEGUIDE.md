@@ -42,7 +42,8 @@ Forside, kategorisider, "Nyeste", "Læs også", nyhedstickeren og forrige/næste
 
 - Format 3:2, ca. 1400 × 933 px, `.jpg`, kvalitet ca. 80 (under 250 KB).
 - Stil: realistisk redaktionelt pressefoto. Skandinaviske mennesker og omgivelser, naturligt dagslys, dæmpede farver.
-- Ingen tekst, logoer eller brands i billedet.
+- Ingen tekst, logoer eller brands i billedet. Skrabere, tuber og flasker skal være neutrale (hvide/umærkede).
+- **Brug aldrig billeder fra annoncøren** (produktbilleder, før/efter-billeder eller fotos fra annoncørens egne shoots) i redaktionelle artikler. De billeder hører kun til den sponsorerede artikel. Lav altid nye billeder til redaktionelle artikler.
 - Promptskabelon: *"Editorial news photograph, [scene], Scandinavian, natural daylight, muted natural colours, realistic, documentary health journalism style, no text, no logos"*.
 
 ## 4. Artiklens opbygning
