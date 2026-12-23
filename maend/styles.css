@@ -36,6 +36,10 @@ a{color:#14284A}a:hover{color:#35587F}
 
 /* Mobil købsbjælke */
 .kobsbar{display:none}
+
+/* Afsluttende knap efter spørgsmålene: fører op til pakkerne */
+.slut{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:44px}.slut .knap{display:inline-flex;align-items:center;justify-content:center;min-height:56px;box-sizing:border-box;padding:0 34px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none}.slut p{margin:0;font-size:15px;line-height:22px;color:#5E6873}
+@media (max-width:900px){.slut{margin-top:32px}.slut .knap{display:flex;align-self:stretch}}
 @media (max-width:900px){
 body{padding-bottom:76px}
 .kobsbar{font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#FFFFFF;border-top:1px solid rgba(18,18,18,.14);box-shadow:0 -4px 20px rgba(18,18,18,.1);text-decoration:none;color:#121212}
